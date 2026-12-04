@@ -15,6 +15,38 @@ typedef struct Chainon{
 
 typedef Chainon* Age;
 
+typedef struct victime{
+	int genre;
+	int age;
+	int type;
+	int gravite;
+	struct victime* suivant;
+}victime;
+
+
+typedef struct vehicule{
+	int vehicule;
+	int trajet;
+	victime* passager;
+	struct vehicule* suivant;
+}vehicule;
+	
+	
+typedef struct AVL{
+	char cle[20];
+	int equilibre;
+	vehicule* accident;
+	struct AVL* fg;
+	struct AVL* fd;
+}AVL;
+
+
+	
+	
+
+
+
+
 int** creationTab();
 char* remplirTableauIndice();
 Age recherche(Age liste, int age);
