@@ -92,7 +92,7 @@ Age ajouter(Age liste, Age a){
 }
 
 void remplirListeAge(FILE *f, Age* liste){
-    	char ligne[300];
+    	char ligne[300];				//Pour sauter la première ligne qu'il ne faut pas prendre
 	fgets(ligne,300,f);
         int year, collision, vehicule, location, user_type, severity, gender, birth_year, purpose;
 	while(fscanf(f,"%d;%d;%d;%d;%d;%d;%d;%d;%d",&year, &collision, &vehicule,&location, &user_type, &severity, &gender, &birth_year, &purpose)==9){
@@ -202,6 +202,200 @@ void libererListe(Age liste){
         	free(tmp);
     	}
 }
+
+AVL* creerAVL(vehicule* a, char* c){
+	AVL* pArbre=malloc(sizeof(AVL));
+	if(pArbre==NULL){
+		printf("Erreur lors de l'allocation de l'AVL\n");
+		exit(-15);
+	}
+	pArbre->accident=a;
+	pArbre->cle=c;
+	pArbre->equilibre=0;
+	pArbre->fg=NULL;
+	pArbre->fd=NULL;
+	return pArbre;
+}
+
+
+vehicule* creerVehicule(int v, int t, victime* p){
+	vehicule* tmp=malloc(sizeof(vehicule));
+	if(tmp==NULL){
+		printf("Erreur d'allocation de la liste chainée de véhicules\n");
+		exit(-16);
+	}
+	tmp->vehicule=v;
+	tmp->trajet=t;
+	tmp->passager= p;
+	tmp->suivant=NULL;
+	return tmp;
+}
+
+
+victime* creerVictime(int g, int a, int t, int gr){
+	victime* tmp=malloc(sizeof(victime));
+	if(tmp==NULL){
+		printf("Erreur d'allocation de la liste chainée de passager\n");
+		exit(-17);
+	}
+	tmp->genre=g;
+	tmp->age=a;
+	tmp->type=t;
+	tmp->gravite=gr;
+	tmp->suivant=NULL;
+	return tmp;
+}
+
+AVL* insertAVL(AVL* a, char c, int *h){
+	if(a==NULL){
+		*h=1;
+		return creerAVL(NULL,c);
+	}
+	else if(int(c)<int(a->cle)){
+		a->fg=insertAVL(a->fg, c, h);
+		*h=-(*h);
+	}
+	else if(int(c)>int (a->cle)){
+		a->fd=insertAVL(a->fd,c,h);
+	}
+	else{
+		*h=0;
+		return a;
+	}
+	if(*h!=0){
+		a->equilibre+=*h;
+		a=equilibrageAVL(a);
+		if(a->equilibre==0){
+			*h=0;
+		}
+		else{
+			*h=1;
+		}
+	}
+	return a;
+}
+
+AVL* rotationDroite(AVL* a){
+	int eq_a, eq_p;
+	AVL* pivot=a->fg;
+	a->fg=pivot->fd;
+	pivot->fd=a;
+	eq_a=a->equilibre;
+	eq_p=pivot->equilibre;
+	a->equilibre=eq_a - min(eq_p, 0, 0) +1;
+	pivot->equilibre=max(eq_a +2, eq_a + eq_p +2, eq_p +1);
+	return pivot;
+}
+
+AVL* rotationGauche(AVL* a){
+	int eq_a, eq_p;
+	AVL* pivot=a->fd;
+	a->fd=pivot->fg;
+	pivot->fg=a;
+	eq_a=a->equilibre;
+	eq_p=pivot->equilibre;
+	a->equilibre=eq_a - max(eq_p, 0, 0) -1;
+	pivot->equilibre=min(eq_a -2, eq_a + eq_p -2, eq_p -1);
+	return pivot;
+}
+
+AVL* doubleRotationGauche(AVL*a){
+	a->fd=rotationDroite(a->fd);
+	a=rotationGauche(a);
+	return a;
+}
+
+AVL* doubleRotationDroite(AVL* a){
+	a->fg=rotationGauche(a->fg);
+	a=rotationDroite(a);
+	return a;
+}
+
+int max(int a, int b, int c){
+	if(a>b && a>c){
+		return a;
+	}
+	else if(b>a && b>c){
+		return b;
+	}
+	else{
+		return c;
+	}
+}
+
+int min(int a, int b, int c){
+	if(a<b && a<c){
+		return a;
+	}
+	else if(b<a && b<c){
+		return b;
+	}
+	else{
+		return c;
+	}
+}
+	
+	
+AVL* equilibrage(AVL* a){
+	if(a->equilibre==-2){
+		if(a->fg->equilibre==1){
+			a=doubleRotationDroita(a);
+		}
+		else{
+			a=rotationDroite(a);
+		}
+	}
+	if(a->equilibre==2){
+		if(a->fd->equilibre==-1){
+			a=doubleRotationGauche(a);
+		}
+		else{
+			a=rotationGauche(a);
+		}
+	}
+	return a;
+}
+
+AVL* rechercheAVL(AVL* a, int id){
+	if(a==NULL){
+		return NULL;
+	}
+	else{
+		if(int(a->cle)<id){
+			return recherche(a->fd,id);
+		}
+		else if(int(a->cle)>id){
+			return recherche(a->fg,id);
+		}
+		else{
+			return a;
+		}
+	}
+}
+	
+
+
+AVL* remplirAVL(AVL* a, FILE *f){
+	char ligne[300];				//Pour sauter la première ligne qu'il ne faut pas prendre
+	fgets(ligne,300,f);
+	int year, collision, vehicule, location, user_type, severity, gender, birth_year, purpose, h;
+	while(fscanf(f,"%d;%d;%d;%d;%d;%d;%d;%d;%d",&year, &collision, &vehicule,&location, &user_type, &severity, &gender, &birth_year, &purpose)==9){
+		AVL* tmp_accident=rechercheAVL(a,total);
+		int age=year-birth_year;
+		char debut=(char)year;
+		char fin=(char)collision;
+		char total=debut+fin; 					
+		if(tmp_accident==NULL){
+			a=insertAVL(a,total,&h);
+			victime* personne=creerVictime(gender,age,user_type,severity); 
+			vehicule* liste_vehicule=creerVehicule(vehicule,purpose,personne);
+			a->accident=liste_vehicule;
+		}
+		else{
+			vehicule* tmp_vehicule=a->accident;
+				
+		}
+		
 
 
 
