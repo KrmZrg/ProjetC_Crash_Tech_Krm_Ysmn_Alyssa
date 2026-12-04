@@ -103,8 +103,19 @@ int main(int argc, char* argv[]){
         else{
         	printf("Mode inconnu.\n");
     	}
+	else if(strcmp(argv[1],"CRASH_DATA")==0){
+		
 	return 0;
 }				
+	
+	
+	
+	
+	
+	
+	
+	
+	
 	/*if(strcmp(argv[1],"AGE_DATA")==0){	
 	Chainon* pliste=malloc(sizeof(Chainon));
 		if(pliste==NULL){
@@ -256,5 +267,5 @@ int main(int argc, char* argv[]){
             			}
         		}
     		}*/
-		 
+				 
 		 
