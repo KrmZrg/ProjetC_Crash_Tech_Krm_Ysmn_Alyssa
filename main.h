@@ -60,6 +60,7 @@ void libererListe(Age liste);
 AVL* creerAVL(vehicule* a, char* c);
 vehicule* creerVehicule(int v, int t, victime* p);
 victime* creerVictime(int g, int a, int t, int gr);
+AVL* insertAVL(AVL* a, char c, int *h);
 
 	
 	
