@@ -186,35 +186,35 @@ void afficherPyramideAge(Age liste, int sexe, int type){
 }
 
 void menuAge(Age liste){
-    	int sexe;
-    	int type;
+    int sexe;
+    int type;
 	printf("Sexe ?\n");
-    	printf("-1 : Tous\n");
-    	printf("0 : Homme\n");
-    	printf("1 : Femme\n");
-    	scanf("%d",&sexe);
-    	while(sexe<-1 || sexe>1){
-        	printf("Choix invalide, recommence : ");
-        	scanf("%d",&sexe);
-    	}
+    printf("-1 : Tous\n");
+    printf("0 : Homme\n");
+    printf("1 : Femme\n");
+    scanf("%d",&sexe);
+    while(sexe<-1 || sexe>1){
+        printf("Choix invalide, recommence : ");
+        scanf("%d",&sexe);
+    }
 	printf("\n");
 	printf("Type ?\n");
-    	printf("-1 : Tous\n");
-    	printf("0 : Conducteur\n");
-    	printf("1 : Passager\n");
-    	printf("2 : Pieton\n");
-    	if(scanf("%d",&type)!=1){
-    		printf("Erreur lors de la récupération de la valeur\n");
-    		exit(-9);
-    	}
-    	while(type<-1 || type>2){
-        	printf("Choix invalide, recommence : ");
-        	if(scanf("%d",&type)!=1){
-        		printf("Erreur lors de la récupération de la valeur\n");
-        		exit(-10);
-        	}
-    	}
-	afficherStatistiques(liste,sexe,type);
+    printf("-1 : Tous\n");
+    printf("0 : Conducteur\n");
+    printf("1 : Passager\n");
+    printf("2 : Pieton\n");
+    if(scanf("%d",&type)!=1){
+    	printf("Erreur lors de la récupération de la valeur\n");
+    	exit(-9);
+    }
+    while(type<-1 || type>2){
+        printf("Choix invalide, recommence : ");
+        if(scanf("%d",&type)!=1){
+        	printf("Erreur lors de la récupération de la valeur\n");
+        	exit(-10);
+        }
+    }
+	afficherPyramideAge(liste,sexe,type);
 }
 
 
