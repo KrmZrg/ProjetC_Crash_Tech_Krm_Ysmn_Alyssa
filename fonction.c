@@ -136,8 +136,9 @@ void afficherStatistiques(Age liste,int sexe,int type){
         	}
 
         else if(sexe==-1){
-            	tranche[indice]+=liste->tab[0][type];
-            	tranche[indice]+=liste->tab[1][type];
+            	for(int i=0;i<3;i++){
+        			tranche[indice]+=liste->tab[i][type];
+				}
         }
 		else if(type==-1){
             		tranche[indice]+=liste->tab[sexe][0];
