@@ -63,6 +63,8 @@ victime* creerVictime(int g, int a, int t, int gr);
 AVL* insertAVL(AVL* a, char c, int *h);
 AVL* rotationDroite(AVL* a);
 AVL* rotationGauche(AVL* a);
+AVL* doubleRotationGauche(AVL*a);
+AVL* doubleRotationDroite(AVL*a);
 
 	
 	
