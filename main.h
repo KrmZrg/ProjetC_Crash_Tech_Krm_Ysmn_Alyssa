@@ -57,6 +57,8 @@ void afficherListe(Age liste);
 void afficherStatistiques(Age liste,int sexe,int type);
 void menuAge(Age liste);     
 void libererListe(Age liste);	
+
+vehicule* creerVehicule(int v, int t, victime* p);
 	
 	
 #endif
