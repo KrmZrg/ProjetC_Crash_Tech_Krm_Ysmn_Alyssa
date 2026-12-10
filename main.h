@@ -67,6 +67,7 @@ AVL* doubleRotationGauche(AVL*a);
 AVL* doubleRotationDroite(AVL*a);
 int max(int a, int b, int c);
 int min(int a, int b, int c);
+AVL* equilibrage(AVL* a);
 	
 	
 #endif
