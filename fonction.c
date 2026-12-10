@@ -109,16 +109,19 @@ void remplirListeAge(FILE *f, Age* liste){
 }
 
 void afficherListe(Age liste){
-    	while(liste!=NULL){
+    while(liste!=NULL){
 		printf("\nAge : %d\n",liste->age);
 		printf("Homme Conducteur : %d\n",liste->tab[0][0]);
-        	printf("Homme Passager   : %d\n",liste->tab[0][1]);
-        	printf("Homme Pieton     : %d\n",liste->tab[0][2]);
+        printf("Homme Passager   : %d\n",liste->tab[0][1]);
+        printf("Homme Pieton     : %d\n",liste->tab[0][2]);
 		printf("Femme Conducteur : %d\n",liste->tab[1][0]);
-        	printf("Femme Passager   : %d\n",liste->tab[1][1]);
-        	printf("Femme Pieton     : %d\n",liste->tab[1][2]);
+        printf("Femme Passager   : %d\n",liste->tab[1][1]);
+        printf("Femme Pieton     : %d\n",liste->tab[1][2]);
+		printf("Non renseigne Conducteur : %d\n",liste->tab[2][0]);
+		printf("Non renseigne Passager   : %d\n",liste->tab[2][1]);
+		printf("Non renseigne Pieton     : %d\n",liste->tab[2][2]);
 		liste=liste->suivant;
-    	}
+    }
 }
 
 
