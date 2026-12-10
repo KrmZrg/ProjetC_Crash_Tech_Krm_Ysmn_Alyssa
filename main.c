@@ -95,7 +95,7 @@ int main(int argc, char* argv[]){
 		printf("Pour l'année : %d \n Nombre d'accident : %d \n Nombre d'indemne : %d \n Nombre de tué : %d \n Nombre de blessures graves : %d \n Nombre de blessures légères : %d \n", annee, tab[0][annee-2005], tab[1][annee-2005], tab[2][annee-2005], tab[3][annee-2005], tab[4][annee-2005]);
 	}
 	else if(strcmp(argv[1],"AGE_DATA")==0){
-        	Age liste = NULL;
+        Age liste = NULL;
 		remplirListeAge(f, &liste);
 		menuAge(liste);
 		libererListe(liste);
