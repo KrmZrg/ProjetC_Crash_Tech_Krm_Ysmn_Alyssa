@@ -151,8 +151,8 @@ void afficherPyramideAge(Age liste, int sexe, int type){
 			else{
     			tranche[indice] += liste->tab[sexe][type];
 			}
-			liste = liste->suivant;
     	}
+		liste = liste->suivant;
 	}
 
     // Calculer total et valeur max
@@ -192,8 +192,9 @@ void menuAge(Age liste){
     printf("-1 : Tous\n");
     printf("0 : Homme\n");
     printf("1 : Femme\n");
+	printf("2 : Non renseigne\n");
     scanf("%d",&sexe);
-    while(sexe<-1 || sexe>1){
+    while(sexe<-1 || sexe>2){
         printf("Choix invalide, recommence : ");
         scanf("%d",&sexe);
     }
@@ -203,16 +204,10 @@ void menuAge(Age liste){
     printf("0 : Conducteur\n");
     printf("1 : Passager\n");
     printf("2 : Pieton\n");
-    if(scanf("%d",&type)!=1){
-    	printf("Erreur lors de la récupération de la valeur\n");
-    	exit(-9);
-    }
+	scanf("%d", &type);
     while(type<-1 || type>2){
         printf("Choix invalide, recommence : ");
-        if(scanf("%d",&type)!=1){
-        	printf("Erreur lors de la récupération de la valeur\n");
-        	exit(-10);
-        }
+		scanf("%d", &type);
     }
 	afficherPyramideAge(liste,sexe,type);
 }
