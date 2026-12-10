@@ -165,6 +165,68 @@ void afficherStatistiques(Age liste,int sexe,int type){
 }
 
 
+void afficherPyramideAge(Age liste, int sexe, int type){
+    int tranche[21] = {0};
+    int total = 0;
+    int max = 0;
+    while(liste != NULL){
+        int indice = liste->age/5;
+        if(indice >= 0 && indice < 21){
+            for(int i = 0; i < 3; i++){
+                for(int j = 0; j < 3; j++){
+                    if((sexe == -1 || sexe == i) &&
+                       (type == -1 || type == j)){
+
+                        tranche[indice] += liste->tab[i][j];
+                    }
+                }
+            }
+        }
+
+        liste = liste->suivant;
+    }
+
+    // Calculer le total et la valeur maximale
+    for(int i = 0; i < 21; i++){
+
+        total += tranche[i];
+
+        if(tranche[i] > max){
+            max = tranche[i];
+        }
+    }
+
+    if(total == 0){
+        printf("\nAucune personne ne correspond aux filtres.\n");
+        return;
+    }
+
+    printf("\n========== PYRAMIDE DES AGES ==========\n\n");
+
+    // Afficher les tranches et leurs barres
+    for(int i = 0; i < 21; i++){
+
+        if(tranche[i] > 0){
+
+            float pourcentage = 100.0 * tranche[i] / total;
+
+            // Longueur de la barre, sur 40 caractères maximum
+            int longueur = (tranche[i] * 40) / max;
+
+            printf("%2d-%2d ans | ", i * 5, i * 5 + 4);
+
+            for(int j = 0; j < longueur; j++){
+                printf("#");
+            }
+
+            printf(" %d personnes (%.2f%%)\n",
+                   tranche[i], pourcentage);
+        }
+    }
+
+    printf("\n=======================================\n");
+}
+
 void menuAge(Age liste){
     	int sexe;
     	int type;
