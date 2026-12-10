@@ -128,17 +128,17 @@ void afficherStatistiques(Age liste,int sexe,int type){
 	while(liste!=NULL){
 		int indice=liste->age/5;
 		if(sexe==-1 && type==-1){
-            		for(int i=0;i<2;i++){
+            		for(int i=0;i<3;i++){
                 		for(int j=0;j<3;j++){
                     			tranche[indice]+=liste->tab[i][j];
                 		}
             		}
         	}
 
-        	else if(sexe==-1){
-            		tranche[indice]+=liste->tab[0][type];
-            		tranche[indice]+=liste->tab[1][type];
-        	}
+        else if(sexe==-1){
+            	tranche[indice]+=liste->tab[0][type];
+            	tranche[indice]+=liste->tab[1][type];
+        }
 		else if(type==-1){
             		tranche[indice]+=liste->tab[sexe][0];
             		tranche[indice]+=liste->tab[sexe][1];
