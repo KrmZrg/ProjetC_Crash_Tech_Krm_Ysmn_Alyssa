@@ -45,8 +45,6 @@ typedef struct AVL{
 	
 
 
-
-
 int** creationTab();
 char* remplirTableauIndice();
 Age recherche(Age liste, int age);
@@ -69,6 +67,7 @@ int max(int a, int b, int c);
 int min(int a, int b, int c);
 AVL* equilibrage(AVL* a);
 AVL* rechercheAVL(AVL* a, int id);
+AVL* remplirAVL(AVL* a, FILE *f);
 	
 	
 #endif
