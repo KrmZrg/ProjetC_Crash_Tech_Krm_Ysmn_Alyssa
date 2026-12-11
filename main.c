@@ -129,6 +129,9 @@ int main(int argc, char* argv[]){
 		afficherListe(liste);
 		libererListe(liste);
 	}
+	else if(strcmp(argv[1],"PLACE_DATA")==0){
+		menuPlace(f);
+	}
 	else{
         	printf("Mode inconnu.\n");
     	}
