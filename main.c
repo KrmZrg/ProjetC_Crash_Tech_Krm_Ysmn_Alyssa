@@ -93,10 +93,10 @@ int main(int argc, char* argv[]){
 			}
 		}while(annee<2005 || annee>2024);
 		printf("Pour l'année : %d \n Nombre d'accident : %d \n Nombre d'indemne : %d \n Nombre de tué : %d \n Nombre de blessures graves : %d \n Nombre de blessures légères : %d \n", annee, tab[0][annee-2005], tab[1][annee-2005], tab[2][annee-2005], tab[3][annee-2005], tab[4][annee-2005]);
-		afficherExtremes(tab,0,"Accidents");
-        afficherExtremes(tab,2,"Tues");
-        afficherExtremes(tab,3,"Blesses graves");
-        afficherExtremes(tab,4,"Blesses legers");
+		afficherExtremes(tab,0,"accidents");
+        afficherExtremes(tab,2,"mort");
+        afficherExtremes(tab,3,"blesses graves");
+        afficherExtremes(tab,4,"blesses legers");
 	}
 	else if(strcmp(argv[1],"AGE_DATA")==0){
         Age liste = NULL;
