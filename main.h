@@ -25,7 +25,7 @@ typedef struct victime{
 
 
 typedef struct vehicule{
-	int vehicule;
+	int plaque;
 	int trajet;
 	victime* passager;
 	struct vehicule* suivant;
@@ -33,7 +33,7 @@ typedef struct vehicule{
 	
 	
 typedef struct AVL{
-	char cle[20];
+	long long cle;
 	int equilibre;
 	vehicule* accident;
 	struct AVL* fg;
@@ -42,17 +42,20 @@ typedef struct AVL{
 
 
 	
+	
+
+
 
 
 int** creationTab();
 char* remplirTableauIndice();
-void afficherExtremes(int** tab, int ligne, char* nom);
 Age recherche(Age liste, int age);
+void afficherExtremes(int** tab, int ligne, char* nom);
 Age creerAge(int age);
 Age ajouter(Age liste, Age a);
 void remplirListeAge(FILE *f, Age* liste);
 void afficherListe(Age liste);
-void afficherPyramideAge(Age liste, int sexe, int type);
+void afficherStatistiques(Age liste,int sexe,int type);
 void menuAge(Age liste);     
 void libererListe(Age liste);	
 AVL* creerAVL(vehicule* a, char* c);
@@ -62,12 +65,13 @@ AVL* insertAVL(AVL* a, char c, int *h);
 AVL* rotationDroite(AVL* a);
 AVL* rotationGauche(AVL* a);
 AVL* doubleRotationGauche(AVL*a);
-AVL* doubleRotationDroite(AVL*a);
+AVL* doubleRotationDroite(AVL* a);
 int max(int a, int b, int c);
 int min(int a, int b, int c);
 AVL* equilibrage(AVL* a);
 AVL* rechercheAVL(AVL* a, int id);
-AVL* remplirAVL(AVL* a, FILE *f);
-	
+AVL* remplirAVL(AVL* a, FILE *f);	
+void menuCrash(AVL* a);
+
 	
 #endif
