@@ -58,30 +58,30 @@ char* remplirTableauIndice(){
 
 
 Age creerAge(int age){
-    	Age nouveau=malloc(sizeof(Chainon));
-    	if(nouveau==NULL){
-        	printf("probleme d'allocation");
-        	exit(1);
-    	}
-    	nouveau->age=age;
-    	for(int i=0;i<3;i++){
-        	for(int j=0;j<3;j++){
-            		nouveau->tab[i][j]=0;
-        	}
-    	}
-    	nouveau->suivant=NULL;
-    	return nouveau;
+    Age nouveau=malloc(sizeof(Chainon));
+    if(nouveau==NULL){
+        printf("probleme d'allocation");
+        exit(1);
+    }
+    nouveau->age=age;
+    for(int i=0;i<3;i++){
+        for(int j=0;j<3;j++){
+            nouveau->tab[i][j]=0;
+        }
+    }
+    nouveau->suivant=NULL;
+    return nouveau;
 }
 
 Age recherche(Age liste, int age){
-    	while(liste!=NULL){
-        	if(liste->age==age){
-            		return liste;
-        	}
-        	else{
-            		liste=liste->suivant;
-        	}
+    while(liste!=NULL){
+        if(liste->age==age){
+            return liste;
     	}
+        else{
+            liste=liste->suivant;
+        }
+    }
 	return NULL;
 }
 
@@ -92,20 +92,20 @@ Age ajouter(Age liste, Age a){
 }
 
 void remplirListeAge(FILE *f, Age* liste){
-    	char ligne[300];				//Pour sauter la première ligne qu'il ne faut pas prendre
+    char ligne[300];				//Pour sauter la première ligne qu'il ne faut pas prendre
 	fgets(ligne,300,f);
-        int year, collision, vehicule, location, user_type, severity, gender, birth_year, purpose;
+    int year, collision, vehicule, location, user_type, severity, gender, birth_year, purpose;
 	while(fscanf(f,"%d;%d;%d;%d;%d;%d;%d;%d;%d",&year, &collision, &vehicule,&location, &user_type, &severity, &gender, &birth_year, &purpose)==9){
 		int age=year-birth_year;
 		if(age>=0 && age<=104 && user_type>=1 && user_type<=3 && gender>=1 && gender<=3){
-    			Age p=recherche(*liste,age);
-            		if(p==NULL){
-                		p=creerAge(age);
-                		*liste=ajouter(*liste,p);
-            		}
-            		p->tab[gender-1][user_type-1]++;
-        	}
-    	}
+    		Age p=recherche(*liste,age);
+            if(p==NULL){
+                p=creerAge(age);
+                *liste=ajouter(*liste,p);
+            }
+            p->tab[gender-1][user_type-1]++;
+        }
+    }
 }
 
 void afficherListe(Age liste){
@@ -155,11 +155,10 @@ void afficherPyramideAge(Age liste, int sexe, int type){
 		liste = liste->suivant;
 	}
 
-    // Calculer total et valeur max
+    // Calculer total
     for(int i = 0; i < 21; i++){
-        total += tranche[i];
-        if(tranche[i] > max){
-            max = tranche[i];
+        for(int j = 0; j < 3; j++){
+            total += tranche[i][j];
         }
     }
 
@@ -169,20 +168,31 @@ void afficherPyramideAge(Age liste, int sexe, int type){
     }
 
     printf("\n========== PYRAMIDE DES AGES ==========\n\n");
-
-    // Afficher les tranches et leurs barres
-    for(int i = 0; i < 21; i++){
-        if(tranche[i] > 0){
-            float pourcentage = 100.0 * tranche[i] / total;
-            int longueur = (tranche[i] * 40) / max;
-            printf("%2d-%2d ans | ", i * 5, i * 5 + 4);
-            for(int j = 0; j < longueur; j++){
-                printf("#");
+	for(int i = 0; i < 21; i++){
+        int somme = 0;
+        for(int j = 0; j < 3; j++){
+            somme += tranche[i][j];
+        }
+        if(somme > 0){
+            printf("\nAge : %d-%d ans :\n", i * 5, i * 5 + 4);
+            for(int j = 0; j < 3; j++){
+                if(tranche[i][j] > 0){
+                    float pourcentage =100.0 * tranche[i][j] / total;
+                    if(j == 0){
+                        printf("Hommes : ");
+					}
+                    else if(j == 1){
+                        printf("Femmes : ");
+					}
+                    else{
+                        printf("Non renseigne : ");
+					}
+                    printf("%d personnes (%.2f%%)\n",tranche[i][j], pourcentage);
+                }
             }
-            printf(" %d personnes (%.2f%%)\n",tranche[i], pourcentage);
         }
     }
-    printf("\n=======================================\n");
+
 }
 
 void menuAge(Age liste){
