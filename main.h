@@ -55,6 +55,7 @@ void afficherListe(Age liste);
 void afficherPyramideAge(Age liste, int sexe, int type);
 void menuAge(Age liste);     
 void libererListe(Age liste);	
+void afficherExtremes(int** tab, int ligne, char* nom);
 AVL* creerAVL(vehicule* a, char* c);
 vehicule* creerVehicule(int v, int t, victime* p);
 victime* creerVictime(int g, int a, int t, int gr);
