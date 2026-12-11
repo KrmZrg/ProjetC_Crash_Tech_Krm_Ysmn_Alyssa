@@ -86,17 +86,18 @@ int main(int argc, char* argv[]){
 			}
 		}	
 		do{
-			printf("Quelle année voulez vous vérifier les stats entre 2005 et 2024\n");
+			printf(GRAS "Quelle année voulez vous vérifier les stats entre 2005 et 2024\n"RESET);
 			while(scanf("%d", &annee)!=1){
 				printf("Choix invalide, recommence : \n");
     				buffer();
     			}
     			buffer();
 		}while(annee<2005 || annee>2024);
-		printf("Pour l'année : %d \n Nombre d'accident : %d \n Nombre d'indemne : %d \n Nombre de tué : %d \n Nombre de blessures graves : %d \n Nombre de blessures légères : %d \n", annee, tab[0][annee-2005], tab[1][annee-2005], tab[2][annee-2005], tab[3][annee-2005], tab[4][annee-2005]);
+		printf("\n");
+		printf("Pour l'année : %d \n 🚘️ Nombre d'accident : %d\n ⚪️Nombre d'indemne : %d \n 🔴️Nombre de tué : %d \n 🟠️Nombre de blessures graves : %d \n 🟡️Nombre de blessures légères : %d \n", annee, tab[0][annee-2005], tab[1][annee-2005], tab[2][annee-2005], tab[3][annee-2005], tab[4][annee-2005]);
 		char choix[10];
 		do{
-			printf("\nVoulez-vous afficher les meilleures et pires années ? (oui/non) ");
+			printf(GRAS "\nVoulez-vous afficher les meilleures et pires années ? (oui/non) "RESET);
 			while(scanf(" %s",&choix)!=1){
 				printf("Choix invalide, recommence : \n");
     				buffer();
@@ -121,6 +122,12 @@ int main(int argc, char* argv[]){
 		a=remplirAVL(a,f);
 		menuCrash(a);
 		libererAVL(a);
+	}
+	else if(strcmp(argv[1], "AGE_SPECIFIQUE")==0){
+		Age liste=NULL;
+		remplirListeAge(f, &liste);
+		afficherListe(liste);
+		libererListe(liste);
 	}
 	else{
         	printf("Mode inconnu.\n");
