@@ -1,5 +1,6 @@
 #ifndef MAIN_H
 #define MAIN_H
+#define GRAS      "\033[1m"
 
 #include<stdio.h>
 #include<stdlib.h>
