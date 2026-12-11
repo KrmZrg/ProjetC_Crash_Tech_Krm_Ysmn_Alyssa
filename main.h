@@ -75,5 +75,5 @@ AVL* rechercheAVL(AVL* a, long long id);
 AVL* remplirAVL(AVL* a, FILE *f);	
 void menuCrash(AVL* a);
 void libererAVL(AVL* a);
-	
+void menuPlace(FILE *f);	
 #endif
