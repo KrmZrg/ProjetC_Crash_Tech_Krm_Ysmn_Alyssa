@@ -407,8 +407,8 @@ AVL* rechercheAVL(AVL* a,long long id){
 AVL* remplirAVL(AVL* a, FILE *f){
 	char ligne[300];				//Pour sauter la première ligne qu'il ne faut pas prendre
 	fgets(ligne,300,f);
-	int year, collision, vehicule, location, user_type, severity, gender, birth_year, purpose, h;
-	while(fscanf(f,"%d;%d;%d;%d;%d;%d;%d;%d;%d",&year, &collision, &vehicule,&location, &user_type, &severity, &gender, &birth_year, &purpose)==9){
+	int year, collision, idvehicule, location, user_type, severity, gender, birth_year, purpose, h; //On fait la même chose que tous les autres modes mais petite particularité on appel vehicule->idvehicule parcequ'il a des problèmes quand on initialise une liste chainée de vehicule, puisque la variable vehicule a le même nom que la structure il a du mal
+	while(fscanf(f,"%d;%d;%d;%d;%d;%d;%d;%d;%d",&year, &collision, &idvehicule,&location, &user_type, &severity, &gender, &birth_year, &purpose)==9){
 		int age;
 		if(birth_year < 0){
     			age = -1;
@@ -418,15 +418,15 @@ AVL* remplirAVL(AVL* a, FILE *f){
 		}
 		victime* personne=creerVictime(gender,age,user_type,severity); 
 		long long total = (long long)year * 100000000LL + collision; 		// C'est la clé			
-		AVL* tmp_accident=rechercheAVL(a,total); // Est ce que l'accident fait déjà partie de l'AVL
+		AVL* tmp_accident=rechercheAVL(a,total); // Est ce que l'accident fait déjà partie de l'AVL, si oui on aura directement l'adresse du Noeud de l'accident
 		if(tmp_accident==NULL){		 // Si l'accident ne fait pas partie de l'AVL on va l'ajouter
 			a=insertAVL(a,total,&h);
 			tmp_accident=rechercheAVL(a,total);
-			tmp_accident->accident=creerVehicule(vehicule,purpose,personne);
+			tmp_accident->accident=creerVehicule(idvehicule,purpose,personne);
 		}
 		else{
 			vehicule* tmp_vehicule=tmp_accident->accident;
-			while(tmp_vehicule!=NULL && tmp_vehicule->plaque!=vehicule){
+			while(tmp_vehicule!=NULL && tmp_vehicule->plaque!=idvehicule){
 				tmp_vehicule=tmp_vehicule->suivant;		//On cherche si ce vehicule à déjà été enregistré dans l'accident 
 			}
 			if(tmp_vehicule==NULL){ 			//S'il n'a pas été impliqué, on l'ajoute à la liste chainée des vehicules accidentés
@@ -434,7 +434,7 @@ AVL* remplirAVL(AVL* a, FILE *f){
 				while(tmp_vehicule->suivant!=NULL){
 					tmp_vehicule=tmp_vehicule->suivant;
 				}
-				tmp_vehicule->suivant=creerVehicule(vehicule,purpose,personne); // On ajoute à la fin de la liste chainée le véhicule inexistant en question à la même manière qu'une file				
+				tmp_vehicule->suivant=creerVehicule(idvehicule,purpose,personne); // On ajoute à la fin de la liste chainée le véhicule inexistant en question à la même manière qu'une file				
 			}
 			else{
 				victime* tmp_victime=tmp_vehicule->passager;		//Dans le cas 
@@ -482,9 +482,9 @@ void menuCrash(AVL* a){
 		unsigned int nbr_vehicule=1;
 		while(tmp_vehicule!=NULL){
 			printf("\n ================================= \n");
-			printf("Véhicule numéro %u : \n",nbr_vehicule);
+			printf("          Véhicule numéro %u ",nbr_vehicule);
 			printf("\n ================================= \n");
-			printf("ID du véhicule : %d \n Trajet : %d \n\n", tmp_vehicule->plaque, tmp_vehicule->trajet);
+			printf("\nID du véhicule : %d \nTrajet : %d \n\n", tmp_vehicule->plaque, tmp_vehicule->trajet);
 			tmp_victime=tmp_vehicule->passager;
 			nbr_victime=1;
 			while(tmp_victime!=NULL){
@@ -534,6 +534,27 @@ void menuCrash(AVL* a){
 			nbr_vehicule++;
 		}
 	}
+}
+
+void libererAVL(AVL* a){
+    	if(a == NULL){
+        	return;
+    	}
+	libererAVL(a->fg);	//On libère le fils gauche en récursif	parcours Postfixe
+	libererAVL(a->fd);	//On libère le fils droit en récursif
+	vehicule *v = a->accident; 		
+    	while(v != NULL){			//Pour chaques noeuds, on libère la liste chainée de véhicules
+        	victime *p = v->passager;
+		while(p != NULL){		//Pour chaques véhicules, on libère la liste chainée de victime 
+            		victime *tmpVictime = p;
+            		p = p->suivant;
+            		free(tmpVictime);
+        	}
+		vehicule *tmpVehicule = v;
+        	v = v->suivant;
+        	free(tmpVehicule);
+    	}
+	free(a);
 }
 
 
