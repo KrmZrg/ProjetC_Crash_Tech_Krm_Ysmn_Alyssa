@@ -46,7 +46,7 @@ typedef struct AVL{
 
 
 
-
+void buffer();
 int** creationTab();
 char* remplirTableauIndice();
 Age recherche(Age liste, int age);
@@ -58,10 +58,10 @@ void afficherListe(Age liste);
 void afficherStatistiques(Age liste,int sexe,int type);
 void menuAge(Age liste);     
 void libererListe(Age liste);	
-AVL* creerAVL(vehicule* a, char* c);
+AVL* creerAVL(vehicule* a, long long c);
 vehicule* creerVehicule(int v, int t, victime* p);
 victime* creerVictime(int g, int a, int t, int gr);
-AVL* insertAVL(AVL* a, char c, int *h);
+AVL* insertAVL(AVL* a, long long c, int *h);
 AVL* rotationDroite(AVL* a);
 AVL* rotationGauche(AVL* a);
 AVL* doubleRotationGauche(AVL*a);
@@ -69,9 +69,9 @@ AVL* doubleRotationDroite(AVL* a);
 int max(int a, int b, int c);
 int min(int a, int b, int c);
 AVL* equilibrage(AVL* a);
-AVL* rechercheAVL(AVL* a, int id);
+AVL* rechercheAVL(AVL* a, long long id);
 AVL* remplirAVL(AVL* a, FILE *f);	
 void menuCrash(AVL* a);
-
+void libererAVL(AVL* a);
 	
 #endif
