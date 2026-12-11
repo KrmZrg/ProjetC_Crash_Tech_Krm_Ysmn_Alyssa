@@ -1,6 +1,12 @@
 #include"main.h"
 
 
+void buffer(void){
+    	int c;
+    	while((c = getchar()) != '\n' && c != EOF);
+}
+
+
 int** creationTab(){
 	int** tab=malloc(sizeof(int*)*5);
 	if(tab==NULL){
@@ -71,31 +77,36 @@ void afficherExtremes(int** tab, int ligne, char* nom){
 	printf("la pire annee en terme de %s est : %d avec (%d) %s \n", nom, 2005+pire, tab[ligne][pire],nom);
 } 
 
+
+
+
+
+
 Age creerAge(int age){
-    Age nouveau=malloc(sizeof(Chainon));
-    if(nouveau==NULL){
-        printf("probleme d'allocation");
-        exit(1);
-    }
-    nouveau->age=age;
-    for(int i=0;i<3;i++){
-        for(int j=0;j<3;j++){
-            nouveau->tab[i][j]=0;
-        }
-    }
-    nouveau->suivant=NULL;
-    return nouveau;
+    	Age nouveau=malloc(sizeof(Chainon));
+    	if(nouveau==NULL){
+        	printf("probleme d'allocation");
+        	exit(1);
+    	}
+    	nouveau->age=age;
+    	for(int i=0;i<3;i++){
+        	for(int j=0;j<3;j++){
+            		nouveau->tab[i][j]=0;
+        	}
+    	}
+    	nouveau->suivant=NULL;
+    	return nouveau;
 }
 
 Age recherche(Age liste, int age){
-    while(liste!=NULL){
-        if(liste->age==age){
-            return liste;
+    	while(liste!=NULL){
+        	if(liste->age==age){
+            		return liste;
+        	}
+        	else{
+            		liste=liste->suivant;
+        	}
     	}
-        else{
-            liste=liste->suivant;
-        }
-    }
 	return NULL;
 }
 
@@ -106,134 +117,109 @@ Age ajouter(Age liste, Age a){
 }
 
 void remplirListeAge(FILE *f, Age* liste){
-    char ligne[300];				//Pour sauter la première ligne qu'il ne faut pas prendre
+    	char ligne[300];				//Pour sauter la première ligne qu'il ne faut pas prendre
 	fgets(ligne,300,f);
-    int year, collision, vehicule, location, user_type, severity, gender, birth_year, purpose;
+        int year, collision, vehicule, location, user_type, severity, gender, birth_year, purpose;
 	while(fscanf(f,"%d;%d;%d;%d;%d;%d;%d;%d;%d",&year, &collision, &vehicule,&location, &user_type, &severity, &gender, &birth_year, &purpose)==9){
-		int age=year-birth_year;
+		int age;
+		if(birth_year < 0){
+    			age = -1;
+		}
+		else{
+    			age = year - birth_year;
+		}
 		if(age>=0 && age<=104 && user_type>=1 && user_type<=3 && gender>=1 && gender<=3){
-    		Age p=recherche(*liste,age);
-            if(p==NULL){
-                p=creerAge(age);
-                *liste=ajouter(*liste,p);
-            }
-            p->tab[gender-1][user_type-1]++;
-        }
-    }
+    			Age p=recherche(*liste,age);
+            		if(p==NULL){
+                		p=creerAge(age);
+                		*liste=ajouter(*liste,p);
+            		}
+            		p->tab[gender-1][user_type-1]++;
+        	}
+    	}
 }
 
 void afficherListe(Age liste){
-    while(liste!=NULL){
+    	while(liste!=NULL){
 		printf("\nAge : %d\n",liste->age);
 		printf("Homme Conducteur : %d\n",liste->tab[0][0]);
-        printf("Homme Passager   : %d\n",liste->tab[0][1]);
-        printf("Homme Pieton     : %d\n",liste->tab[0][2]);
+        	printf("Homme Passager   : %d\n",liste->tab[0][1]);
+        	printf("Homme Pieton     : %d\n",liste->tab[0][2]);
 		printf("Femme Conducteur : %d\n",liste->tab[1][0]);
-        printf("Femme Passager   : %d\n",liste->tab[1][1]);
-        printf("Femme Pieton     : %d\n",liste->tab[1][2]);
-		printf("Non renseigne Conducteur : %d\n",liste->tab[2][0]);
-		printf("Non renseigne Passager   : %d\n",liste->tab[2][1]);
-		printf("Non renseigne Pieton     : %d\n",liste->tab[2][2]);
+        	printf("Femme Passager   : %d\n",liste->tab[1][1]);
+        	printf("Femme Pieton     : %d\n",liste->tab[1][2]);
 		liste=liste->suivant;
-    }
-}
-
-void afficherPyramideAge(Age liste, int sexe, int type){
-    int tranche[21] = {0};
-    int total = 0;
-    int max = 0;
-    while(liste != NULL){
-        int indice = liste->age/5;
-        if(indice >= 0 && indice < 21){
-            if(sexe == -1 && type == -1){
-    			for(int i = 0; i < 3; i++){
-        			for(int j = 0; j < 3; j++){
-           				tranche[indice] += liste->tab[i][j];
-        			}
-    			}
-			}
-			else if(sexe == -1){
-    			for(int i = 0; i < 3; i++){
-        			tranche[indice] += liste->tab[i][type];
-    			}
-			}
-			else if(type == -1){
-    			for(int j = 0; j < 3; j++){
-        			tranche[indice] += liste->tab[sexe][j];
-    			}
-			}
-			else{
-    			tranche[indice] += liste->tab[sexe][type];
-			}
     	}
-		liste = liste->suivant;
-	}
-
-    // Calculer total
-    for(int i = 0; i < 21; i++){
-        for(int j = 0; j < 3; j++){
-            total += tranche[i][j];
-        }
-    }
-
-    if(total == 0){
-        printf("\nAucune personne ne correspond aux filtres.\n");
-        return;
-    }
-
-    printf("\n========== PYRAMIDE DES AGES ==========\n\n");
-	for(int i = 0; i < 21; i++){
-        int somme = 0;
-        for(int j = 0; j < 3; j++){
-            somme += tranche[i][j];
-        }
-        if(somme > 0){
-            printf("\nAge : %d-%d ans :\n", i * 5, i * 5 + 4);
-            for(int j = 0; j < 3; j++){
-                if(tranche[i][j] > 0){
-                    float pourcentage =100.0 * tranche[i][j] / total;
-                    if(j == 0){
-                        printf("Hommes : ");
-					}
-                    else if(j == 1){
-                        printf("Femmes : ");
-					}
-                    else{
-                        printf("Non renseigne : ");
-					}
-                    printf("%d personnes (%.2f%%)\n",tranche[i][j], pourcentage);
-                }
-            }
-        }
-    }
-
 }
+
+
+void afficherStatistiquesAge(Age liste,int sexe,int type){
+    	int tranche[21]={0};
+	int total=0;
+	while(liste!=NULL){
+		int indice=liste->age/5;
+		if(sexe==-1 && type==-1){
+            		for(int i=0;i<2;i++){
+                			for(int j=0;j<3;j++){
+                    			tranche[indice]+=liste->tab[i][j];
+                			}
+            		}
+        	}
+
+        	else if(sexe==-1){
+            		tranche[indice]+=liste->tab[0][type];
+            		tranche[indice]+=liste->tab[1][type];
+        	}
+		else if(type==-1){
+            		tranche[indice]+=liste->tab[sexe][0];
+            		tranche[indice]+=liste->tab[sexe][1];
+            		tranche[indice]+=liste->tab[sexe][2];
+        	}
+		else{
+            		tranche[indice]+=liste->tab[sexe][type];
+        	}
+		liste=liste->suivant;
+    	}
+	for(int i=0;i<21;i++){
+        	total+=tranche[i];
+    	}
+	printf("\n");
+	for(int i=0;i<21;i++){
+        	if(tranche[i]!=0 && total>0){
+            		printf("%2d-%2d ans : %d personnes (%.2f%%)\n",i*5,i*5+4, tranche[i],100.0*tranche[i]/total);
+        	}
+    	}
+}
+
 
 void menuAge(Age liste){
-    int sexe;
-    int type;
+   	int sexe;
+    	int type;
 	printf("Sexe ?\n");
-    printf("-1 : Tous\n");
-    printf("0 : Homme\n");
-    printf("1 : Femme\n");
-	printf("2 : Non renseigne\n");
-    scanf("%d",&sexe);
-    while(sexe<-1 || sexe>2){
-        printf("Choix invalide, recommence : ");
-        scanf("%d",&sexe);
-    }
-	printf("\n");
+    	printf("-1 : Tous\n");
+    	printf("0 : Homme\n");
+    	printf("1 : Femme\n");
+    	do{
+    		while(scanf("%d",&sexe)!=1){
+    			printf("Choix invalide, recommence : ");
+    			buffer();
+    		}
+    		buffer();
+    	}while(sexe<-1 || sexe>1);
+        	printf("\n");
 	printf("Type ?\n");
-    printf("-1 : Tous\n");
-    printf("0 : Conducteur\n");
-    printf("1 : Passager\n");
-    printf("2 : Pieton\n");
-	scanf("%d", &type);
-    while(type<-1 || type>2){
-        printf("Choix invalide, recommence : ");
-		scanf("%d", &type);
-    }
-	afficherPyramideAge(liste,sexe,type);
+    	printf("-1 : Tous\n");
+    	printf("0 : Conducteur\n");
+    	printf("1 : Passager\n");
+    	printf("2 : Pieton\n");
+    	do{
+    		while(scanf("%d",&type)!=1){
+    			printf("Choix invalide, recommence : ");
+    			buffer();
+		}
+		buffer();    	
+    	}while(type<-1 || type>2);
+        	afficherStatistiquesAge(liste,sexe,type);
 }
 
 
@@ -246,8 +232,7 @@ void libererListe(Age liste){
     	}
 }
 
-
-AVL* creerAVL(vehicule* a, char* c){
+AVL* creerAVL(vehicule* a,long long c){
 	AVL* pArbre=malloc(sizeof(AVL));
 	if(pArbre==NULL){
 		printf("Erreur lors de l'allocation de l'AVL\n");
@@ -268,7 +253,7 @@ vehicule* creerVehicule(int v, int t, victime* p){
 		printf("Erreur d'allocation de la liste chainée de véhicules\n");
 		exit(-16);
 	}
-	tmp->vehicule=v;
+	tmp->plaque=v;
 	tmp->trajet=t;
 	tmp->passager= p;
 	tmp->suivant=NULL;
@@ -290,16 +275,16 @@ victime* creerVictime(int g, int a, int t, int gr){
 	return tmp;
 }
 
-AVL* insertAVL(AVL* a, char c, int *h){
+AVL* insertAVL(AVL* a, long long c, int *h){
 	if(a==NULL){
 		*h=1;
 		return creerAVL(NULL,c);
 	}
-	else if(int(c)<int(a->cle)){
+	else if(c<a->cle){
 		a->fg=insertAVL(a->fg, c, h);
 		*h=-(*h);
 	}
-	else if(int(c)>int (a->cle)){
+	else if(c>a->cle){
 		a->fd=insertAVL(a->fd,c,h);
 	}
 	else{
@@ -308,7 +293,7 @@ AVL* insertAVL(AVL* a, char c, int *h){
 	}
 	if(*h!=0){
 		a->equilibre+=*h;
-		a=equilibrageAVL(a);
+		a=equilibrage(a);
 		if(a->equilibre==0){
 			*h=0;
 		}
@@ -319,7 +304,7 @@ AVL* insertAVL(AVL* a, char c, int *h){
 	return a;
 }
 
-AVL* rotationDroite(AVL* a){
+AVL* rotationDroite(AVL* a){		// Les fonctions d'équilibrage du cours
 	int eq_a, eq_p;
 	AVL* pivot=a->fg;
 	a->fg=pivot->fd;
@@ -331,7 +316,7 @@ AVL* rotationDroite(AVL* a){
 	return pivot;
 }
 
-AVL* rotationGauche(AVL* a){
+AVL* rotationGauche(AVL* a){			
 	int eq_a, eq_p;
 	AVL* pivot=a->fd;
 	a->fd=pivot->fg;
@@ -356,10 +341,10 @@ AVL* doubleRotationDroite(AVL* a){
 }
 
 int max(int a, int b, int c){
-	if(a>b && a>c){
+	if(a>=b && a>=c){
 		return a;
 	}
-	else if(b>a && b>c){
+	else if(b>=a && b>=c){
 		return b;
 	}
 	else{
@@ -368,10 +353,10 @@ int max(int a, int b, int c){
 }
 
 int min(int a, int b, int c){
-	if(a<b && a<c){
+	if(a<=b && a<=c){
 		return a;
 	}
-	else if(b<a && b<c){
+	else if(b<=a && b<=c){
 		return b;
 	}
 	else{
@@ -382,15 +367,15 @@ int min(int a, int b, int c){
 	
 AVL* equilibrage(AVL* a){
 	if(a->equilibre==-2){
-		if(a->fg->equilibre==1){
-			a=doubleRotationDroita(a);
+		if(a->fg!=NULL && a->fg->equilibre==1){
+			a=doubleRotationDroite(a);
 		}
 		else{
 			a=rotationDroite(a);
 		}
 	}
 	if(a->equilibre==2){
-		if(a->fd->equilibre==-1){
+		if(a->fd!=NULL && a->fd->equilibre==-1){
 			a=doubleRotationGauche(a);
 		}
 		else{
@@ -400,16 +385,16 @@ AVL* equilibrage(AVL* a){
 	return a;
 }
 
-AVL* rechercheAVL(AVL* a, int id){
+AVL* rechercheAVL(AVL* a,long long id){
 	if(a==NULL){
 		return NULL;
 	}
 	else{
-		if(int(a->cle)<id){
-			return recherche(a->fd,id);
+		if(a->cle<id){
+			return rechercheAVL(a->fd,id);
 		}
-		else if(int(a->cle)>id){
-			return recherche(a->fg,id);
+		else if(a->cle>id){
+			return rechercheAVL(a->fg,id);
 		}
 		else{
 			return a;
@@ -424,22 +409,132 @@ AVL* remplirAVL(AVL* a, FILE *f){
 	fgets(ligne,300,f);
 	int year, collision, vehicule, location, user_type, severity, gender, birth_year, purpose, h;
 	while(fscanf(f,"%d;%d;%d;%d;%d;%d;%d;%d;%d",&year, &collision, &vehicule,&location, &user_type, &severity, &gender, &birth_year, &purpose)==9){
-		AVL* tmp_accident=rechercheAVL(a,total);
-		int age=year-birth_year;
-		char debut=(char)year;
-		char fin=(char)collision;
-		char total=debut+fin; 					
-		if(tmp_accident==NULL){
+		int age;
+		if(birth_year < 0){
+    			age = -1;
+    		}
+		else{
+    			age = year - birth_year;
+		}
+		victime* personne=creerVictime(gender,age,user_type,severity); 
+		long long total = (long long)year * 100000000LL + collision; 		// C'est la clé			
+		AVL* tmp_accident=rechercheAVL(a,total); // Est ce que l'accident fait déjà partie de l'AVL
+		if(tmp_accident==NULL){		 // Si l'accident ne fait pas partie de l'AVL on va l'ajouter
 			a=insertAVL(a,total,&h);
-			victime* personne=creerVictime(gender,age,user_type,severity); 
-			vehicule* liste_vehicule=creerVehicule(vehicule,purpose,personne);
-			a->accident=liste_vehicule;
+			tmp_accident=rechercheAVL(a,total);
+			tmp_accident->accident=creerVehicule(vehicule,purpose,personne);
 		}
 		else{
-			vehicule* tmp_vehicule=a->accident;
-				
+			vehicule* tmp_vehicule=tmp_accident->accident;
+			while(tmp_vehicule!=NULL && tmp_vehicule->plaque!=vehicule){
+				tmp_vehicule=tmp_vehicule->suivant;		//On cherche si ce vehicule à déjà été enregistré dans l'accident 
+			}
+			if(tmp_vehicule==NULL){ 			//S'il n'a pas été impliqué, on l'ajoute à la liste chainée des vehicules accidentés
+				tmp_vehicule=tmp_accident->accident;
+				while(tmp_vehicule->suivant!=NULL){
+					tmp_vehicule=tmp_vehicule->suivant;
+				}
+				tmp_vehicule->suivant=creerVehicule(vehicule,purpose,personne); // On ajoute à la fin de la liste chainée le véhicule inexistant en question à la même manière qu'une file				
+			}
+			else{
+				victime* tmp_victime=tmp_vehicule->passager;		//Dans le cas 
+				while(tmp_victime->suivant!=NULL){
+					tmp_victime=tmp_victime->suivant;
+				}
+				tmp_victime->suivant=personne;
+			}
 		}
-		
+	}
+	return a;
+}	
+
+void menuCrash(AVL* a){
+	long long reponse=0;
+	int annee;
+	long long Id;
+	printf("L'année de l'accident (2005-2024):\n");
+	do{
+		while(scanf("%d", &annee)!=1){
+			printf("Choix invalide, recommence : ");
+    			buffer();
+    		}
+    		buffer();
+    	}while(annee<2005 || annee>2024);
+    	printf("L'ID de l'accident (0 à 99999999) :\n");
+    	do{
+		printf("8 chiffres max\n");
+		while(scanf("%lld", &Id)!=1){
+			printf("Choix invalide, recommence : ");
+    			buffer();
+    		}
+    		buffer();
+    	}while(Id<0 || Id>99999999);
+	reponse = (long long)annee*100000000LL + Id;
+	AVL* tmp_AVL=rechercheAVL(a,reponse);
+	if(tmp_AVL==NULL){
+		printf("L'année ainsi que l'ID ne correspondent à aucun accident\n");
+		return;
+	}
+	else{
+		vehicule* tmp_vehicule=tmp_AVL->accident; 
+		victime* tmp_victime;
+		unsigned int nbr_victime;
+		unsigned int nbr_vehicule=1;
+		while(tmp_vehicule!=NULL){
+			printf("\n ================================= \n");
+			printf("Véhicule numéro %u : \n",nbr_vehicule);
+			printf("\n ================================= \n");
+			printf("ID du véhicule : %d \n Trajet : %d \n\n", tmp_vehicule->plaque, tmp_vehicule->trajet);
+			tmp_victime=tmp_vehicule->passager;
+			nbr_victime=1;
+			while(tmp_victime!=NULL){
+				printf("Victime numéro %u\n", nbr_victime);
+				if(tmp_victime->genre==1){
+					printf("Genre : Masculin\n");
+				}
+				else if(tmp_victime->genre==2){
+					printf("Genre : Féminin\n");
+				}
+				else{
+					printf("Genre : Autre\n");
+				}
+				if(tmp_victime->age==-1){
+					printf("Age : Non relevé\n");
+				}
+				else{
+					printf("Age : %d\n", tmp_victime->age);
+				}
+				if(tmp_victime->type==1){
+					printf("Type : Conducteur\n");
+				}
+				else if(tmp_victime->type==2){
+					printf("Type : Passager\n");
+				}
+				else{
+					printf("Type : Pieton\n");
+				}
+				if(tmp_victime->gravite==1){
+					printf("Gravité : Indemne\n");
+				}
+				else if(tmp_victime->gravite==2){
+					printf("Gravité : Tué\n");
+				}
+				else if(tmp_victime->gravite==3){
+					printf("Gravité : Blessé grave\n");
+				}
+				else{
+					printf("Gravité : Blessé léger\n");
+				}
+				nbr_victime++;
+				tmp_victime=tmp_victime->suivant;
+				printf("\n \n");
+			}
+			printf("\n");
+			tmp_vehicule=tmp_vehicule->suivant;
+			nbr_vehicule++;
+		}
+	}
+}
 
 
 
