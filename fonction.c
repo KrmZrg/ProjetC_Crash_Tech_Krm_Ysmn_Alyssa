@@ -56,6 +56,20 @@ char* remplirTableauIndice(){
 	return indice;
 }
 
+void afficherExtremes(int** tab, int ligne, char* nom){
+	int pire=0;
+	int meilleure=0;
+	for(int i=1;i<20;i++){
+		if(tab[ligne][i]>tab[ligne][pire]){
+			pire=i;
+		}
+		if(tab[ligne][i]<tab[ligne][meilleure]){
+			meilleure=i;
+		}
+	}
+    printf("la meilleure annee en terme de %s est : %d avec (%d)  %s \n", nom, 2005+meilleure, tab[ligne][meilleure],nom);
+	printf("la pire annee en terme de %s est : %d avec (%d) %s \n", nom, 2005+pire, tab[ligne][pire],nom);
+} 
 
 Age creerAge(int age){
     Age nouveau=malloc(sizeof(Chainon));
@@ -231,22 +245,6 @@ void libererListe(Age liste){
         	free(tmp);
     	}
 }
-
-void afficherExtremes(int** tab, int ligne, char* nom){
-	int pire=0;
-	int meilleure=0;
-	for(int i=1;i<20;i++){
-		if(tab[ligne][i]>tab[ligne][pire]){
-			pire=i;
-		}
-		if(tab[ligne][i]<tab[ligne][meilleure]){
-			meilleure=i;
-		}
-	}
-    printf("la meilleure annee en terme de %s est : %d avec (%d)  %s \n", nom, 2005+meilleure, tab[ligne][meilleure],nom);
-	printf("la pire annee en terme de %s est : %d avec (%d) %s \n", nom, 2005+pire, tab[ligne][pire],nom);
-} 
-
 
 
 AVL* creerAVL(vehicule* a, char* c){
