@@ -73,8 +73,9 @@ void afficherExtremes(int** tab, int ligne, char* nom){
 			meilleure=i;
 		}
 	}
-    printf("la meilleure annee en terme de %s est : %d avec (%d)  %s \n", nom, 2005+meilleure, tab[ligne][meilleure],nom);
-	printf("la pire annee en terme de %s est : %d avec (%d) %s \n", nom, 2005+pire, tab[ligne][pire],nom);
+   printf("\n%s\n", nom);
+   printf("   🟢 Meilleure année : %d (%d)\n", 2005+meilleure, tab[ligne][meilleure]);
+   printf("   🔴 Pire année      : %d (%d)\n", 2005+pire, tab[ligne][pire]);
 } 
 
 
