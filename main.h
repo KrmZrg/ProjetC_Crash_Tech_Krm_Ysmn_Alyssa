@@ -47,10 +47,12 @@ typedef struct AVL{
 	
 
 
-
+int verifierCSV(char *nomFichier);
 void buffer();
-int** creationTab();
+int** creationTabYEAR();
 char* remplirTableauIndice();
+int** remplirTabYEAR(char* indice, int** tab, char* tmp, FILE* f);
+void menuYEAR(int** tab);
 Age recherche(Age liste, int age);
 void afficherExtremes(int** tab, int ligne, char* nom);
 Age creerAge(int age);
@@ -75,5 +77,11 @@ AVL* rechercheAVL(AVL* a, long long id);
 AVL* remplirAVL(AVL* a, FILE *f);	
 void menuCrash(AVL* a);
 void libererAVL(AVL* a);
-void menuPlace(FILE *f);	
+void menuPlace(FILE *f);
+int** creationTabPURPOSE();
+int** remplirTabPURPOSE(int** tab, FILE* f);
+void menuPURPOSE(int** tab);
+void afficherComparaison(int **tab, int annee1, int annee2);
+void menuCompare(int **tab);
+	
 #endif
