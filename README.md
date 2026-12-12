@@ -27,6 +27,8 @@ D'abord l'utilisateur peut saisir l'année qu'il souhaite consulter. Si l'année
   
   Enfin on a ajouté deux modes supplémentaires que l'utilisateur peut également choisir : le mode AGE_SUPPLEMENTAIRE qui reprend le traitement du mode AGE_DATA en construisant une liste chaînée contenant les statistiques des victimes pour chaque âge et le mode PLACE_DATA qui permet d'obtenir les pourcentages de passagers indemnes, décédés, gravement blessés et légèrement blessés par rapport au nombre total de passagers. 
 
+Il y a également Les modes PUPROSE_DATA qui va afficher les gravités des accidents en fonction des trajets 
+Et COMPARE_DATA qui va comparer deux années entre elles en termes d'accidents et de gravité
 
 
 
