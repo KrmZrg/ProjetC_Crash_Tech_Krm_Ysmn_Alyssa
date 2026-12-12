@@ -98,17 +98,18 @@ int main(int argc, char* argv[]){
 		char choix[10];
 		do{
 			printf(GRAS "\nVoulez-vous afficher les meilleures et pires années ? (oui/non) "RESET);
-			while(scanf(" %s",&choix)!=1){
+			while(scanf(" %s",choix)!=1){
 				printf("Choix invalide, recommence : \n");
     				buffer();
     			}
     			buffer();
 		}while(strcmp(choix,"oui")!=0 && strcmp(choix,"non")!=0);
 		if(strcmp(choix,"oui")==0){
-			afficherExtremes(tab,0,"Accidents");
-        	afficherExtremes(tab,2,"Tues");
-        	afficherExtremes(tab,3,"Blesses graves");
-        	afficherExtremes(tab,4,"Blesses legers");
+		printf("\n" GRAS "📊 Meilleures et pires années" RESET "\n");
+		afficherExtremes(tab,0,"🚘 Accidents");
+		afficherExtremes(tab,2,"💀 Tués");
+		afficherExtremes(tab,3,"🚑 Blessés graves");
+		afficherExtremes(tab,4,"🩹 Blessés légers");
 		}
 	}
 	else if(strcmp(argv[1],"AGE_DATA")==0){
