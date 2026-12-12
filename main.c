@@ -1,119 +1,48 @@
 #include"main.h"
 
 
-
-
-
 int main(int argc, char* argv[]){
-	if(argc!=3){
+	if(argc!=3){	//On sort du programme si on à pas exactement 3 arguments
 		printf("On a ici %d arguments, on en a besoin de 3\n", argc);
 		exit(-1);
 	}
-	FILE* f=fopen(argv[2],"r");
+	if(verifierCSV(argv[2])!=1){
+		printf("Le fichier entré en argument n'est pas un .csv\n");
+		return 1;	//On return 1 quand ça s'est mal passé
+	}
+	FILE* f=fopen(argv[2],"r");		//On ouvre le .csv
 	if(f==NULL){
 		printf("Erreur lors de l'ouverture du fichier %s\n", argv[2]);
 		exit(-2);
 	}
 	printf("Fichier ouvert : %s\n", argv[2]);
-	int** tab=creationTab();
 	char* tmp=malloc(sizeof(char)*128);
 	if(tmp==NULL){
 		printf("Erreur d'allocation du tableau de lecture du fichier\n");
 		exit(-4);
 	}
-			
-	fgets(tmp, 128, f);
-	char* indice=remplirTableauIndice();
+	if(fgets(tmp, 128, f)==NULL){		//Saute la première ligne qu'il ne faut pas prendre
+		printf("Erreur lors du saut de la première ligne du fichier.csv\n");
+		fclose(f);
+		free(tmp);
+		return 1;
+	}			
 	if(strcmp(argv[1],"YEAR_DATA")==0){
+		char* indice=remplirTableauIndice();	
+		int** tabYEAR=creationTabYEAR();
 		int annee;		
-		while(fgets(tmp,128,f)!=NULL){
-			if(tmp[2]=='0'){
-					for(int i=0; i<5; i++){
-						if(tmp[3]==indice[i+5]){
-							tab[0][i]++;
-							for(int j=1; j<5; j++){
-								if(tmp[20]==';'){
-									if(tmp[21]==indice[j]){
-										tab[j][i]++;
-									}								
-								}
-								else{
-									if(tmp[20]==indice[j]){
-										tab[j][i]++;
-									}
-								}
-							}
-						}
-					}
-			}
-			if(tmp[2]=='1'){
-					for(int i=0; i<10; i++){
-						if(tmp[3]==indice[i]){
-							tab[0][i+5]++;
-							for(int j=1; j<5; j++){
-								if(tmp[20]==';'){
-									if(tmp[21]==indice[j]){
-										tab[j][i+5]++;
-									}								
-								}
-								else{
-									if(tmp[20]==indice[j]){
-										tab[j][i+5]++;
-									}
-								}
-							}
-						}
-					}
-			}
-			if(tmp[2]=='2'){
-				for(int i=0; i<5; i++){
-					if(tmp[3]==indice[i]){
-						tab[0][i+15]++;
-						for(int j=1; j<5; j++){
-							if(tmp[20]==';'){
-								if(tmp[21]==indice[j]){
-									tab[j][i+15]++;
-								}								
-							}					
-							else{
-								if(tmp[20]==indice[j]){
-									tab[j][i+15]++;
-								}
-							}
-						}
-					}
-				}
-			}
-		}	
-		do{
-			printf(GRAS "Quelle année voulez vous vérifier les stats entre 2005 et 2024\n"RESET);
-			while(scanf("%d", &annee)!=1){
-				printf("Choix invalide, recommence : \n");
-    				buffer();
-    			}
-    			buffer();
-		}while(annee<2005 || annee>2024);
-		printf("\n");
-		printf("Pour l'année : %d \n 🚘️ Nombre d'accident : %d\n ⚪️Nombre d'indemne : %d \n 🔴️Nombre de tué : %d \n 🟠️Nombre de blessures graves : %d \n 🟡️Nombre de blessures légères : %d \n", annee, tab[0][annee-2005], tab[1][annee-2005], tab[2][annee-2005], tab[3][annee-2005], tab[4][annee-2005]);
-		char choix[10];
-		do{
-			printf(GRAS "\nVoulez-vous afficher les meilleures et pires années ? (oui/non) "RESET);
-			while(scanf(" %s",choix)!=1){
-				printf("Choix invalide, recommence : \n");
-    				buffer();
-    			}
-    			buffer();
-		}while(strcmp(choix,"oui")!=0 && strcmp(choix,"non")!=0);
-		if(strcmp(choix,"oui")==0){
-		printf("\n" GRAS "📊 Meilleures et pires années" RESET "\n");
-		afficherExtremes(tab,0,"🚘 Accidents");
-		afficherExtremes(tab,2,"💀 Tués");
-		afficherExtremes(tab,3,"🚑 Blessés graves");
-		afficherExtremes(tab,4,"🩹 Blessés légers");
-		}
+		tabYEAR=remplirTabYEAR(indice,tabYEAR,tmp,f);
+		menuYEAR(tabYEAR);
+		if(indice != NULL){
+    			free(indice);
+    		}
+    		for(int w=0;w<5;w++){
+    			free(tabYEAR[w]);
+    		}
+    		free(tabYEAR);
 	}
 	else if(strcmp(argv[1],"AGE_DATA")==0){
-        	Age liste = NULL;
+        		Age liste = NULL;
 		remplirListeAge(f, &liste);
 		menuAge(liste);
 		libererListe(liste);
@@ -133,10 +62,36 @@ int main(int argc, char* argv[]){
 	else if(strcmp(argv[1],"PLACE_DATA")==0){
 		menuPlace(f);
 	}
+	else if(strcmp(argv[1],"PURPOSE_DATA")==0){
+		int** tabPURPOSE=creationTabPURPOSE();
+		tabPURPOSE=remplirTabPURPOSE(tabPURPOSE,f);
+		menuPURPOSE(tabPURPOSE);
+		for(int w=0;w<5;w++){
+    			free(tabPURPOSE[w]);
+    		}
+    		free(tabPURPOSE);
+	}
+	else if(strcmp(argv[1],"COMPARE_DATA")==0){     //On profite du fait qu'on ait déjà rempli un tableau des années en fonctions des severity on peut réutiliser des fonctions de YEAR_DATA pour ce mode là 
+    		char* indice = remplirTableauIndice();
+    		int** tabCOMPARE = creationTabYEAR();
+		tabCOMPARE =remplirTabYEAR(indice, tabCOMPARE, tmp, f);
+    		menuCompare(tabCOMPARE);
+		free(indice);
+    		for(int i=0;i<5;i++){
+        			free(tabCOMPARE[i]);
+    		}
+    		free(tabCOMPARE);
+	}
 	else{
-        	printf("Mode inconnu.\n");
+        		printf("Mode inconnu.\n");
     	}
-	return 0;
+    	if(f!=NULL){		//On ferme le fichier 
+    		fclose(f);
+    	}
+    	if(tmp!=NULL){		//On libère l'espace alloué dynamiquement de tmp qui nous servait, à la base, à sauter la première ligne mais qu'on a également utiliser dans le YEAR data
+    		free(tmp);
+    	}
+    	return 0;
 }	
 				 
 		 
